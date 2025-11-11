@@ -1,6 +1,0 @@
-@Idempotency.Api_HostAddress = http://localhost:5294
-
-GET {{Idempotency.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
