@@ -1,6 +1,6 @@
 ﻿# 🛡️ ASP.NET Core Stripe-like Idempotency Middleware
 
-This project demonstrates a robust, production-ready implementation of an **Idempotency Middleware** for ASP.NET Core (using .NET 9), mirroring the functionality of the [Stripe API's idempotency key system](https://stripe.com/docs/api/idempotent_requests).
+This project demonstrates a robust, production-ready implementation of an **Idempotency Middleware** for ASP.NET Core (using .NET 10), mirroring the functionality of the [Stripe API's idempotency key system](https://stripe.com/docs/api/idempotent_requests).
 
 This system allows clients to safely retry requests (like payment creations) without risking duplicate operations, even in the event of transient network or server errors.
 
@@ -9,7 +9,7 @@ This system allows clients to safely retry requests (like payment creations) wit
 ## 🚀 Demo Highlights
 
 * **Idempotency Key Handling:** Intercepts the `Idempotency-Key` header for `POST`, `PUT`, and `PATCH` requests.
-* **Database Persistence:** Uses **Entity Framework Core 9** and **SQL Server LocalDB** to store the request details and the final response (status code and body).
+* **Database Persistence:** Uses **Entity Framework Core 10** and **SQL Server LocalDB** to store the request details and the final response (status code and body).
 * **Response Replay:** For subsequent retries with the same key, it returns the **exact same stored response**, including success (`201 Created`) or internal server errors (`500 Internal Server Error`), without re-executing the controller logic.
 * **Safety Check:** Compares the request body/parameters of the retry attempt against the original request and returns a **`400 Bad Request`** if they do not match, preventing accidental misuse.
 * **Concurrency Control:** Utilizes database transactions and an `IsProcessing` flag to handle concurrent requests using the same key, returning a **`409 Conflict`** to the client.
@@ -18,9 +18,9 @@ This system allows clients to safely retry requests (like payment creations) wit
 
 ## 🛠️ Technology Stack
 
-* **Framework:** ASP.NET Core 9
+* **Framework:** ASP.NET Core 10
 * **Database:** SQL Server LocalDB
-* **ORM:** Entity Framework Core 9
+* **ORM:** Entity Framework Core 10
 * **Implementation:** Custom ASP.NET Core Middleware and a dedicated `IIdempotencyService`.
 
 ---
@@ -29,7 +29,7 @@ This system allows clients to safely retry requests (like payment creations) wit
 
 ### Prerequisites
 
-* .NET 9 SDK (or compatible version)
+* .NET 10 SDK (or compatible version)
 * SQL Server LocalDB (usually installed with Visual Studio)
 
 ### Setup and Run
